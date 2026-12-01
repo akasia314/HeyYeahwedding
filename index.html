@@ -224,7 +224,7 @@
 
       <!-- 메인 아치형 웨딩 포토 프레임 -->
       <div class="relative mx-auto w-full max-w-[330px] aspect-[3/4] arch-frame group">
-        <img id="cover-photo-img" src="GH_02438-0.jpg" alt="웨딩 메인 사진" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openModalByIndex(8)">
+        <img id="cover-photo-img" src="GH_02438-0.jpg" alt="웨딩 메인 사진" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openCoverModal()">
       </div>
 
       <!-- 신랑 신부 이름 및 예식 일시/장소 요약 -->
@@ -277,7 +277,7 @@
             <span class="font-myeongjo font-bold text-lg text-stone-900 ml-1">김예근</span>
           </div>
           <div class="flex items-center justify-center gap-2">
-            <span class="font-semibold tracking-wider"><span id="display-bride-father">손승한</span> · <span id="display-bride-mother">이혜련</span></span>
+            <span class="font-semibold tracking-wider"><span id="display-bride-father">손승환</span> · <span id="display-bride-mother">이혜련</span></span>
             <span class="text-xs text-stone-500">의 차녀</span>
             <span class="font-myeongjo font-bold text-lg text-stone-900 ml-1">손해이</span>
           </div>
@@ -376,37 +376,15 @@
     </section>
 
     <!-- ==========================================
-         4. 웨딩 포토 갤러리 (GALLERY)
+         4. 웨딩 포토 갤러리 (GALLERY - 초기 5+1 표시 → 24장 확장)
     =========================================== -->
     <section class="reveal-section px-6 py-10 text-center visible">
       <p class="font-en tracking-[0.25em] text-xs uppercase text-pink-400 mb-1">Gallery</p>
       <h2 class="text-lg font-myeongjo font-bold text-stone-800 mb-2">우리의 설레는 순간</h2>
       <p class="text-xs font-sans-kr text-stone-400 mb-5">사진을 터치하면 크게 보실 수 있습니다</p>
 
-      <!-- 10칸 감성 그리드 갤러리 (3열) -->
-      <div id="gallery-grid" class="grid grid-cols-3 gap-2">
-        <!-- 1~5번째 사진 -->
-        <div class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(0)"><img src="GH_00204-0.jpg" class="w-full h-full object-cover"></div>
-        <div class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(1)"><img src="GH_00334-0.jpg" class="w-full h-full object-cover"></div>
-        <div class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(2)"><img src="GH_01138-0.jpg" class="w-full h-full object-cover"></div>
-        <div class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(3)"><img src="GH_01222-1.jpg" class="w-full h-full object-cover"></div>
-        <div class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(4)"><img src="GH_01288-1.jpg" class="w-full h-full object-cover"></div>
-
-        <!-- 6번째 사진 (+5 더보기 레이어) -->
-        <div id="gallery-more-box" class="cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 relative bg-white" onclick="showAllPhotos()">
-          <img src="GH_01627-0.jpg" class="w-full h-full object-cover">
-          <div id="more-dimmed-layer" class="absolute inset-0 bg-stone-900/60 backdrop-blur-[2px] flex flex-col items-center justify-center text-white pointer-events-none">
-            <span class="text-2xl font-light leading-none mb-1">+</span>
-            <span class="font-en text-lg font-bold">5</span>
-          </div>
-        </div>
-
-        <!-- 7~10번째 사진 (초기 숨김) -->
-        <div class="extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(6)"><img src="GH_02213-0.jpg" class="w-full h-full object-cover"></div>
-        <div class="extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(7)"><img src="GH_02374-1.jpg" class="w-full h-full object-cover"></div>
-        <div class="extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(8)"><img src="GH_02438-0.jpg" class="w-full h-full object-cover"></div>
-        <div class="extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white" onclick="openModalByIndex(9)"><img src="GH_02584-1.jpg" class="w-full h-full object-cover"></div>
-      </div>
+      <!-- 24칸 감성 그리드 갤러리 (a01.jpg ~ a24.jpg) -->
+      <div id="gallery-grid" class="grid grid-cols-3 gap-2"></div>
     </section>
 
     <!-- ==========================================
@@ -454,7 +432,7 @@
           </div>
         </div>
 
-<!-- 교통편 안내 (지하철, 셔틀버스, 버스) -->
+        <!-- 교통편 안내 (지하철, 셔틀버스, 버스) -->
         <div class="p-6 space-y-5 text-left font-sans-kr text-xs leading-relaxed text-stone-600">
           <!-- 지하철 안내 -->
           <div class="flex items-start gap-3">
@@ -501,6 +479,7 @@
             </div>
           </div>
         </div>
+      </div>
     </section>
 
     <!-- ==========================================
@@ -578,10 +557,10 @@
             </div>
             <div class="p-4 flex items-center justify-between gap-2">
               <div>
-                <div class="text-xs text-stone-500 mb-0.5">신부 아버지 <strong class="text-stone-800">손승한</strong></div>
+                <div class="text-xs text-stone-500 mb-0.5">신부 아버지 <strong class="text-stone-800">손승환</strong></div>
                 <div id="acc-bride-father" class="text-xs text-stone-600 font-medium">보안 계좌 정보 불러오는 중...</div>
               </div>
-              <button onclick="copyAccount('acc-bride-father', '신부 아버지 손승한', this)" class="shrink-0 px-3.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
+              <button onclick="copyAccount('acc-bride-father', '신부 아버지 손승환', this)" class="shrink-0 px-3.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-600 text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs">
                 <i class="fa-regular fa-copy"></i><span>계좌번호 복사</span>
               </button>
             </div>
@@ -631,30 +610,30 @@
     <span id="toast-text">복사되었습니다 💗</span>
   </div>
 
-<!-- 웨딩 사진 원본 확대 & 슬라이드 모달 레이어 -->
+  <!-- 웨딩 사진 원본 확대 & 슬라이드 모달 레이어 -->
   <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-1.5 transition-opacity duration-300 opacity-0 select-none" onclick="closeModal()">
     <!-- 닫기 버튼 (X) -->
     <button class="absolute top-4 right-4 text-white/80 hover:text-white text-3xl font-light p-2 z-20 focus:outline-none" onclick="closeModal()">
       <i class="fa-solid fa-xmark"></i>
     </button>
 
-    <!-- 사진 카운터 (예: 1 / 10) -->
+    <!-- 사진 카운터 (예: 1 / 24) -->
     <div id="modal-counter" class="absolute top-5 left-1/2 -translate-x-1/2 text-white/80 text-xs font-en tracking-widest z-20">
-      1 / 10
+      1 / 24
     </div>
 
     <!-- 이전 사진 버튼 (<) -->
-    <button class="absolute left-1 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl p-3 z-20 focus:outline-none" onclick="event.stopPropagation(); prevPhoto();">
+    <button id="modal-prev-btn" class="absolute left-1 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl p-3 z-20 focus:outline-none" onclick="event.stopPropagation(); prevPhoto();">
       <i class="fa-solid fa-chevron-left"></i>
     </button>
 
-    <!-- 원본 사진 컨테이너 (화면 좌우 96%, 세로 92%까지 꽉 차게 확장) -->
+    <!-- 원본 사진 컨테이너 (화면 좌우 96%, 세로 90%까지 꽉 차게 확장) -->
     <div class="relative w-full max-w-[96vw] max-h-[92vh] flex items-center justify-center" onclick="event.stopPropagation()">
       <img id="modal-image-target" src="" alt="확대 웨딩 사진" class="w-full h-auto max-h-[90vh] object-contain rounded-2xl shadow-2xl transition-all duration-200">
     </div>
 
     <!-- 다음 사진 버튼 (>) -->
-    <button class="absolute right-1 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl p-3 z-20 focus:outline-none" onclick="event.stopPropagation(); nextPhoto();">
+    <button id="modal-next-btn" class="absolute right-1 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-3xl p-3 z-20 focus:outline-none" onclick="event.stopPropagation(); nextPhoto();">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
   </div>
@@ -786,7 +765,7 @@
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60)) / (1000 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const secs = Math.floor((diff % (1000 * 60)) / 1000);
 
       dEl.innerText = String(days);
@@ -932,40 +911,103 @@
     }
 
     /* -----------------------------------------------------------
-       갤러리 10장 순서 관리, 모달 내비게이션 및 모바일 스와이프
+       갤러리 24장 관리 (a01.jpg ~ a24.jpg)
+       초기 5+1 표시 → 클릭 시 24장 전체 펼침 & 슬라이드
     ----------------------------------------------------------- */
     const galleryPhotos = [
-      'GH_00204-0.jpg',
-      'GH_00334-0.jpg',
-      'GH_01138-0.jpg',
-      'GH_01222-1.jpg',
-      'GH_01288-1.jpg',
-      'GH_01627-0.jpg',
-      'GH_02213-0.jpg',
-      'GH_02374-1.jpg',
-      'GH_02438-0.jpg',
-      'GH_02584-1.jpg'
+      'a01.jpg', 'a02.jpg', 'a03.jpg', 'a04.jpg', 'a05.jpg', 'a06.jpg',
+      'a07.jpg', 'a08.jpg', 'a09.jpg', 'a10.jpg', 'a11.jpg', 'a12.jpg',
+      'a13.jpg', 'a14.jpg', 'a15.jpg', 'a16.jpg', 'a17.jpg', 'a18.jpg',
+      'a19.jpg', 'a20.jpg', 'a21.jpg', 'a22.jpg', 'a23.jpg', 'a24.jpg'
     ];
 
     let currentPhotoIdx = 0;
+    let isCoverModalMode = false;
+
+    function initGalleryGrid() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const totalCount = galleryPhotos.length;
+      const remainCount = totalCount - 5; // 6번째(a06.jpg) 포함 나머지 19장
+
+      galleryPhotos.forEach((src, idx) => {
+        const box = document.createElement('div');
+        if (idx < 5) {
+          box.className = 'cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white';
+          box.onclick = () => openModalByIndex(idx);
+          box.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+        } else if (idx === 5) {
+          box.id = 'gallery-more-box';
+          box.className = 'cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 relative bg-white';
+          box.onclick = showAllPhotos;
+          box.innerHTML = `
+            <img src="${src}" class="w-full h-full object-cover">
+            <div id="more-dimmed-layer" class="absolute inset-0 bg-stone-900/60 backdrop-blur-[2px] flex flex-col items-center justify-center text-white pointer-events-none">
+              <span class="text-2xl font-light leading-none mb-1">+</span>
+              <span class="font-en text-lg font-bold">${remainCount}</span>
+            </div>
+          `;
+        } else {
+          box.className = 'extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white';
+          box.onclick = () => openModalByIndex(idx);
+          box.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+        }
+        grid.appendChild(box);
+      });
+    }
 
     function showAllPhotos() {
       const overlay = document.getElementById('more-dimmed-layer');
       if (overlay) overlay.remove();
       
-      document.getElementById('gallery-more-box').onclick = function() { 
-        openModalByIndex(5); 
-      };
+      const moreBox = document.getElementById('gallery-more-box');
+      if (moreBox) {
+        moreBox.onclick = function() { 
+          openModalByIndex(5); 
+        };
+      }
       
       document.querySelectorAll('.extra-photo').forEach(el => {
         el.classList.remove('hidden');
       });
       
-      showToast('10장의 웨딩 사진이 모두 펼쳐졌습니다 💗');
+      showToast(`${galleryPhotos.length}장의 웨딩 사진이 모두 펼쳐졌습니다 💗`);
+    }
+
+    function openCoverModal() {
+      isCoverModalMode = true;
+      const modal = document.getElementById('photo-modal');
+      const modalImg = document.getElementById('modal-image-target');
+      const counter = document.getElementById('modal-counter');
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+
+      if (modalImg) modalImg.src = document.getElementById('cover-photo-img').src;
+      if (counter) counter.classList.add('hidden');
+      if (prevBtn) prevBtn.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modal.classList.add('opacity-100');
+      }, 10);
+      document.body.style.overflow = 'hidden';
     }
 
     function openModalByIndex(idx) {
+      isCoverModalMode = false;
       currentPhotoIdx = idx;
+
+      const counter = document.getElementById('modal-counter');
+      const prevBtn = document.getElementById('modal-prev-btn');
+      const nextBtn = document.getElementById('modal-next-btn');
+      if (counter) counter.classList.remove('hidden');
+      if (prevBtn) prevBtn.classList.remove('hidden');
+      if (nextBtn) nextBtn.classList.remove('hidden');
+
       updateModalPhoto();
       
       const modal = document.getElementById('photo-modal');
@@ -987,11 +1029,13 @@
     }
 
     function prevPhoto() {
+      if (isCoverModalMode) return;
       currentPhotoIdx = (currentPhotoIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
       updateModalPhoto();
     }
 
     function nextPhoto() {
+      if (isCoverModalMode) return;
       currentPhotoIdx = (currentPhotoIdx + 1) % galleryPhotos.length;
       updateModalPhoto();
     }
@@ -1029,12 +1073,13 @@
     }
 
     function handleSwipeGesture() {
+      if (isCoverModalMode) return;
       const swipeDistance = touchEndX - touchStartX;
       if (Math.abs(swipeDistance) > 40) {
         if (swipeDistance < 0) {
-          nextPhoto(); // 왼쪽으로 밀면 다음 사진
+          nextPhoto();
         } else {
-          prevPhoto(); // 오른쪽으로 밀면 이전 사진
+          prevPhoto();
         }
       }
     }
@@ -1051,6 +1096,7 @@
     window.onload = function () {
       hydrateSecureAccounts();
       initSecurityGuards();
+      initGalleryGrid();
       updateDdayCounter();
       setInterval(updateDdayCounter, 1000);
       initRevealObserver();

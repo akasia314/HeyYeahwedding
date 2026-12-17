@@ -952,7 +952,7 @@
         } else {
           box.className = 'extra-photo hidden cursor-pointer aspect-[3/4] rounded-2xl overflow-hidden shadow-xs border border-pink-100/80 bg-white';
           box.onclick = () => openModalByIndex(idx);
-          box.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+          box.innerHTML = `<img data-src="${src}" loading="lazy" decoding="async" class="w-full h-full object-cover">`;
         }
         grid.appendChild(box);
       });
@@ -961,7 +961,10 @@
     function showAllPhotos() {
       const overlay = document.getElementById('more-dimmed-layer');
       if (overlay) overlay.remove();
-      
+      document.querySelectorAll('.extra-photo img[data-src]').forEach(img => {
+       img.src = img.dataset.src;
+       img.removeAttribute('data-src');
+      });
       const moreBox = document.getElementById('gallery-more-box');
       if (moreBox) {
         moreBox.onclick = function() { 
